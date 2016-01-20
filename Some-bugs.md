@@ -7,3 +7,7 @@ There are a few issues I need to investigate with the library. This seems as goo
 3. There are many references to `gcc 2.95` and `gcc 2.96`. I think the later may be the devil's compiler.
 
 4. Does deal.II still support xfig? The documentation mentions it ocassionally.
+
+Other TODOs:
+
+1. There are several TODO labels in the `TriaObject` and `TriaObjects` code. Investigate these.
