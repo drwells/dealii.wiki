@@ -13,3 +13,5 @@ Other TODOs:
 1. There are several TODO labels in the `TriaObject` and `TriaObjects` code. Investigate these.
 
 2. I bet that there are multiple functions in that library which check whether or not a character is a whitespace character or not. We should just roll our own at this point since `std::isspace` is a bit wonky.
+
+3. The test `get_fe_from_name` seems to be duplicated between the `bits` and the `fe` directories.
