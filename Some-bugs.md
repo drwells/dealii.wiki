@@ -17,3 +17,5 @@ Other TODOs:
 3. The test `get_fe_from_name` seems to be duplicated between the `bits` and the `fe` directories.
 
 4. The TimeStepping base class uses `std::vector<std::vector<double>>`; `Table` would be nicer.
+
+5. Run `cppcheck` on the `source` directory and fix the results
