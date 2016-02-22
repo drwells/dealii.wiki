@@ -21,3 +21,5 @@ Other TODOs:
 5. Run `cppcheck` on the `source` directory and fix the results
 
 6. `fe_values.cc` contains some workarounds (in the implementation of `Cache`) for gcc 4.1. We can probably get rid of those.
+
+7. As Matthias mentioned ages ago, the LAPACK CMake configuration needs to be cleaned up. It should resemble the Trilinos configuration.
