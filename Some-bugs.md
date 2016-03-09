@@ -23,3 +23,11 @@ Other TODOs:
 6. `fe_values.cc` contains some workarounds (in the implementation of `Cache`) for gcc 4.1. We can probably get rid of those.
 
 7. As Matthias mentioned ages ago, the LAPACK CMake configuration needs to be cleaned up. It should resemble the Trilinos configuration.
+
+8. The `Table` class needs to be more like an STL container: one cannot currently do
+```cpp
+Table<2, DoFTools::Coupling> table(10, 10);
+for (auto &entry : table)
+  {
+    entry = DoFTools::Coupling::always;
+  }
