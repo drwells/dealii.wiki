@@ -31,3 +31,5 @@ for (auto &entry : table)
   {
     entry = DoFTools::Coupling::always;
   }
+
+9. It is surprisingly hard to find good explanations of slope limiting for DG: the only one I have found so far that I really found illuminative was 'Discontinuous Galerkin Methods: General Approach and Stability' by Shu. Hence, I think it would be useful to try to write an equivalent of Warburton's Sod shock tube solver as a demo program.
