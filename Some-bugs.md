@@ -4,7 +4,7 @@ There are a few issues I need to investigate with the library. This seems as goo
 
 2. That awful doxygen compilation bug where the tag file ends up in the wrong directory.
 
-3. There are many references to `gcc 2.95` and `gcc 2.96`. I think the later may be the devil's compiler.
+~~3. There are many references to `gcc 2.95` and `gcc 2.96`. I think the later may be the devil's compiler.~~
 
 4. Does deal.II still support xfig? The documentation mentions it ocassionally.
 
@@ -25,11 +25,15 @@ Other TODOs:
 7. As Matthias mentioned ages ago, the LAPACK CMake configuration needs to be cleaned up. It should resemble the Trilinos configuration.
 
 8. The `Table` class needs to be more like an STL container: one cannot currently do
+
 ```cpp
 Table<2, DoFTools::Coupling> table(10, 10);
 for (auto &entry : table)
   {
     entry = DoFTools::Coupling::always;
   }
+```
 
 9. It is surprisingly hard to find good explanations of slope limiting for DG: the only one I have found so far that I really found illuminative was 'Discontinuous Galerkin Methods: General Approach and Stability' by Shu. Hence, I think it would be useful to try to write an equivalent of Warburton's Sod shock tube solver as a demo program.
+
+10. The strings given to `DEAL_II_CXX_FLAGS_DEBUG` cannot start with whitespace. Fix this.
