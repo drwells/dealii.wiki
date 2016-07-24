@@ -41,3 +41,5 @@ for (auto &entry : table)
 11. `MappingCartesian` should really be the default for 1D: it makes stuff faster and fancier mappings don't make sense in 1D anyway.
 
 12. `FEFaceValues` has to recompute *everything*, it seems, on `reinit`. It should implement some mechanism for caching values on each face. For example: in 1D standard basis functions always have the same values on the left boundary point of each cell. However, if we `reinit` with `face_n = 1` (so on the right side of the cell) this information is erased. There should be a way to cache this information.
+
+13. `Subscriptor` and `SmartPointer` instances can throw in their destructors. In C++11 this should be marked by adding `noexcept(false)` to the declaration of the destructor.
