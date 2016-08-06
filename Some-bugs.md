@@ -43,3 +43,5 @@ for (auto &entry : table)
 12. `FEFaceValues` has to recompute *everything*, it seems, on `reinit`. It should implement some mechanism for caching values on each face. For example: in 1D standard basis functions always have the same values on the left boundary point of each cell. However, if we `reinit` with `face_n = 1` (so on the right side of the cell) this information is erased. There should be a way to cache this information.
 
 13. `Subscriptor` and `SmartPointer` instances can throw in their destructors. In C++11 this should be marked by adding `noexcept(false)` to the declaration of the destructor.
+
+14. Some of the `data_out` tests may be duplicated (multiple tests do approximately the same things). Check if we can delete some of them.
