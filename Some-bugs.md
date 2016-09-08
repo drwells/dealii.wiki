@@ -45,3 +45,5 @@ for (auto &entry : table)
 13. `Subscriptor` and `SmartPointer` instances can throw in their destructors. In C++11 this should be marked by adding `noexcept(false)` to the declaration of the destructor.
 
 14. Some of the `data_out` tests may be duplicated (multiple tests do approximately the same things). Check if we can delete some of them.
+
+15. The documentation for `Manifold` and friends is very poorly formatted: fix `include/grid/manifold_lib.h`.
