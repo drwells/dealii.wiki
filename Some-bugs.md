@@ -47,3 +47,5 @@ for (auto &entry : table)
 14. Some of the `data_out` tests may be duplicated (multiple tests do approximately the same things). Check if we can delete some of them.
 
 15. The documentation for `Manifold` and friends is very poorly formatted: fix `include/grid/manifold_lib.h`.
+
+16. As dealii/dealii#3589 showed, we may have bugs in the library with our `clone` functions. It would be good to double check every `clone` to make sure that it passes all arguments and does not rely on default values.
