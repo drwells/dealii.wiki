@@ -49,3 +49,5 @@ for (auto &entry : table)
 15. The documentation for `Manifold` and friends is very poorly formatted: fix `include/grid/manifold_lib.h`.
 
 16. As dealii/dealii#3589 showed, we may have bugs in the library with our `clone` functions. It would be good to double check every `clone` to make sure that it passes all arguments and does not rely on default values.
+
+17. The MueLu wrapper is one of the most expensive files to compile in the entire library. Splitting this into two different instantiations should be relatively easy: one for `double` and a second for `float`.
