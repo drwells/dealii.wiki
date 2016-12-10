@@ -53,3 +53,5 @@ for (auto &entry : table)
 17. The MueLu wrapper is one of the most expensive files to compile in the entire library. Splitting this into two different instantiations should be relatively easy: one for `double` and a second for `float`.
 
 18. `GridTools::find_cell_around_point` fails on the unit square for points with values `(1e-7, 1e-7)`: I should carefully read this function and make sure that it does not make any absolute tolerance assumptions.
+
+19. Convince CMake to *start* by compiling Doxygen if multiple jobs are available: this step in building the library takes the longest and usual starts near the end.
