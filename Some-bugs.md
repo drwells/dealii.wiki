@@ -51,3 +51,5 @@ for (auto &entry : table)
 16. As dealii/dealii#3589 showed, we may have bugs in the library with our `clone` functions. It would be good to double check every `clone` to make sure that it passes all arguments and does not rely on default values.
 
 17. The MueLu wrapper is one of the most expensive files to compile in the entire library. Splitting this into two different instantiations should be relatively easy: one for `double` and a second for `float`.
+
+18. `GridTools::find_cell_around_point` fails on the unit square for points with values `(1e-7, 1e-7)`: I should carefully read this function and make sure that it does not make any absolute tolerance assumptions.
