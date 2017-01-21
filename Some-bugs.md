@@ -55,3 +55,16 @@ for (auto &entry : table)
 18. ~~`GridTools::find_cell_around_point` fails on the unit square for points with values `(1e-7, 1e-7)`: I should carefully read this function and make sure that it does not make any absolute tolerance assumptions.~~ Update: I could not reproduce.
 
 19. Convince CMake to *start* by compiling Doxygen if multiple jobs are available: this step in building the library takes the longest and usual starts near the end.
+
+20. Several classes could benefit (a little!) by us moving some of their functions to `.templates.h` files:
+    1. `tensor_product_polynomials_bubbles`
+    2. `tensor_product_polynomials_const`
+    3. `polynomial_space`
+    4. `block_info` (the `MemoryConsumption` stuff)
+    5. `dof_levels`
+
+21. See if we can fix the forward declarations in `dof_renumbering.h`: we should not need specific `DoFHandler` classes.
+
+22. Move `MappingRelatedData` out of `fe_update_flags`: it should have its own file.
+
+23. See if we can get rid of the `distribute_local_to_global` member functions of `DoFAccessor`. We can compile the library without them and only half a dozen or so tests use them.
