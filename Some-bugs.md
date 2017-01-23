@@ -18,7 +18,7 @@ Other TODOs:
 
 4. The TimeStepping base class uses `std::vector<std::vector<double>>`; `Table` would be nicer.
 
-5. Run `cppcheck` on the `source` directory and fix the results
+~~5. Run `cppcheck` on the `source` directory and fix the results~~ Update: I have addressed all of cppcheck's comments.
 
 6. `fe_values.cc` contains some workarounds (in the implementation of `Cache`) for gcc 4.1. We can probably get rid of those.
 
