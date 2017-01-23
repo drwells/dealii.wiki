@@ -68,3 +68,19 @@ for (auto &entry : table)
 22. Move `MappingRelatedData` out of `fe_update_flags`: it should have its own file.
 
 23. See if we can get rid of the `distribute_local_to_global` member functions of `DoFAccessor`. We can compile the library without them and only half a dozen or so tests use them.
+
+24. Double check face_to_cell_index repeated docs: it looks like the documentation is duplicated between `fe.h` and `fe_q_base.h` for this method. Should that be necessary?
+
+    I think that we can just omit the docs for `fe_q_base.h` since FE_Q_Base inherits from FE_Poly which inherits from FiniteElement: since the function is overloaded doxygen should automatically pick the right documentation for the function.
+
+    Also check the same implementation in `fe_system.h`.
+
+25. Comments in `ConstraintMatrix::condense`
+
+    These comments reference functions that have since been deprecated (namely `sparsity.get_column_numbers` and possibly `sparsity.colnums`) but I don't understand the implementation well enough to rewrite the comments in a more accurate way.
+
+    There is a similar issue on line 179 of `constraint_matrix.templates.h` (it also mentions `sparsity.get_column_numbers`)
+
+26. Double check `ConstraintMatrix` docs: "Sometimes it is not desirable, or not possible..." ends in an awkwardly formatted reference to one of Shephard's papers.
+
+27. Typos in `FE_Q_Bubbles`
