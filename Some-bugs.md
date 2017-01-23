@@ -4,7 +4,7 @@ There are a few issues I need to investigate with the library. This seems as goo
 
 2. That awful doxygen compilation bug where the tag file ends up in the wrong directory.
 
-~~3. There are many references to `gcc 2.95` and `gcc 2.96`. I think the later may be the devil's compiler.~~
+3. ~~There are many references to `gcc 2.95` and `gcc 2.96`. I think the later may be the devil's compiler.~~
 
 4. Does deal.II still support xfig? The documentation mentions it ocassionally.
 
@@ -18,7 +18,7 @@ Other TODOs:
 
 4. The TimeStepping base class uses `std::vector<std::vector<double>>`; `Table` would be nicer.
 
-~~5. Run `cppcheck` on the `source` directory and fix the results~~ Update: I have addressed all of cppcheck's comments.
+5. ~~Run `cppcheck` on the `source` directory and fix the results~~ Update: I have addressed all of cppcheck's comments.
 
 6. `fe_values.cc` contains some workarounds (in the implementation of `Cache`) for gcc 4.1. We can probably get rid of those.
 
