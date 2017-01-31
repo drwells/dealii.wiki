@@ -84,3 +84,5 @@ for (auto &entry : table)
 26. Double check `ConstraintMatrix` docs: "Sometimes it is not desirable, or not possible..." ends in an awkwardly formatted reference to one of Shephard's papers.
 
 27. Typos in `FE_Q_Bubbles`
+
+28. When we require C++11 we should be able to get rid of a lot of instances of `int_2_type`: for example, in `tensor.h`, we use this to avoid partial specialization of template functions in the `subscript` functions.
