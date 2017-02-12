@@ -86,3 +86,22 @@ for (auto &entry : table)
 27. Typos in `FE_Q_Bubbles`
 
 28. When we require C++11 we should be able to get rid of a lot of instances of `int_2_type`: for example, in `tensor.h`, we use this to avoid partial specialization of template functions in the `subscript` functions.
+
+29. Redo the `Subscriptor` code to use a `std::vector` instead of a `std::map`: this saves a fair amount of memory. Do something like
+
+```cpp
+class Subscriptor
+{
+  [...];
+private:
+  struct SubscriptionRecord
+  {
+    const char * type_name;
+    unsigned int n_subscriptions;
+  };
+
+  std::vector<SubscriptionRecord> reference_records;
+};
+```
+
+30. After this is done we can enable a small vector optimization for `Vector`: embed a length 4 (or 3?) `Number` array. This should be at least 3 since we use `Vector<double>(structdim)` in a lot of places in the Manifold code.
