@@ -107,3 +107,5 @@ private:
 30. After this is done we can enable a small vector optimization for `Vector`: embed a length 4 (or 3?) `Number` array. This should be at least 3 since we use `Vector<double>(structdim)` in a lot of places in the Manifold code.
 
 31. Redo the file `dof_accessor.inst.in`: it is a complete mess and, at the time of writing this, we are missing some 1D instantiations for unclear reasons.
+
+32. `QIterated<0>(QGauss<1>(..>), 2)` does not work: fix this to make generic code easier.
