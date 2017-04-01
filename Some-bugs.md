@@ -109,3 +109,5 @@ private:
 31. Redo the file `dof_accessor.inst.in`: it is a complete mess and, at the time of writing this, we are missing some 1D instantiations for unclear reasons.
 
 32. `QIterated<0>(QGauss<1>(..>), 2)` does not work: fix this to make generic code easier.
+
+33. `QCollection` stores a `std::vector<std::shared_ptr<Quadrature<dim>>>` instance but only ever adds entries to this vector by copy-constructing as `new Quadrature<dim>(quad)`: hence we can get rid of the `shared_ptr` bit and just use `emplace_back` directly.
